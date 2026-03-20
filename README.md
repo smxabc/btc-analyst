@@ -88,6 +88,13 @@ Optional mit lokaler CSV-Datei:
 python scripts/run_pipeline.py --input-csv data/raw/btc_usd.csv
 ```
 
+Liquidity-Report mit visueller HTML-Ansicht:
+
+```bash
+.venv/bin/python scripts/run_liquidity_report.py --symbol BTCUSDT --start-date 2025-10-01
+open reports/generated/liquidity/btcusdt_daily_liquidity_dashboard.html
+```
+
 ## Outputs
 
 Nach einem Lauf werden folgende Artefakte erzeugt:
@@ -135,6 +142,17 @@ Moegliche naechste Schritte fuer Version 2:
 - Walk-Forward-Validation statt nur eines Splits
 - Alerting fuer neue Hochrisiko- oder High-Conviction-Signale
 - automatisierte Reports per GitHub Actions
+- eigener Multi-Timeframe-Liquidity-Signalbot auf Basis freier Derivate-Daten
+
+## Liquidity-Signalbot Blueprint
+
+Fuer den Ausbau in Richtung struktur- und liquiditaetsbasierter Signale liegt eine konkrete Architektur in [docs/liquidity_signalbot_blueprint.md](docs/liquidity_signalbot_blueprint.md). Der Fokus liegt auf:
+
+- kostenlosen Datenquellen wie Binance Futures
+- Multi-Timeframe-Struktur in `1H`, `4H` und `1D`
+- Liquiditaetslevel wie Swing Highs/Lows und Equal Highs/Lows
+- Wahrscheinlichkeiten fuer das naechste Ziel statt nur Long/Short-Labels
+- taeglichem strukturiertem Report als erstes produktives MVP
 
 ## Hinweis
 
